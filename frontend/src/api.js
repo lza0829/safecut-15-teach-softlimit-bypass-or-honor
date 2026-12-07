@@ -35,4 +35,10 @@ export const api = {
   events: () => req("/事记卷"),
   verify: () => req("/安切合缝"),
   health: () => req("/健康"),
+  teachStation: () => req("/示教台"),
+  teachPort: () => req("/示教出界口"),
+  setTeachPort: (mode) => req("/示教出界口", { method: "POST", body: JSON.stringify({ mode }) }),
+  teachOver: (body) => req("/点动手/teach-over-jia", { method: "POST", body: JSON.stringify(body) }),
+  crossRead: () => req("/示教对读"),
+  teachAccounts: () => req("/示教账"),
 };

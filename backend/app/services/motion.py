@@ -283,6 +283,10 @@ def verify():
         for c in open_cmds:
             if e and e["engaged"] and c["status"] == "running":
                 bad.append(f"指令 {c['id']} 急停下仍 running")
+        # 示教出界主链审计：禁止/合钥却出界成功、贴界冒充等一律算撕裂
+        from app.services.teach import teach_audit_violations
+        teach_bad = teach_audit_violations()
+        bad.extend(teach_bad)
         ok = len(bad) == 0
         return {
             "结果": "合缝" if ok else "撕裂",
@@ -291,4 +295,6 @@ def verify():
             "轴数": len(axes),
             "未完指令": len(open_cmds),
             "急停": bool(e and e["engaged"]),
+            "示教出界账一致": not teach_bad,
+            "示教撕裂": teach_bad,
         }

@@ -7,6 +7,8 @@ import Jog from "./pages/Jog";
 import Segments from "./pages/Segments";
 import Estop from "./pages/Estop";
 import Interlocks from "./pages/Interlocks";
+import TeachStation from "./pages/TeachStation";
+import CrossRead from "./pages/CrossRead";
 import Half from "./pages/Half";
 import Recover from "./pages/Recover";
 import AxisState from "./pages/AxisState";
@@ -21,6 +23,8 @@ const links = [
   ["/segments", "轨迹段"],
   ["/estop", "急停柱"],
   ["/interlocks", "互锁环"],
+  ["/teach", "示教台"],
+  ["/duidu", "对读页"],
   ["/half", "半截令"],
   ["/recover", "恢复钥"],
   ["/state", "轴态灯"],
@@ -35,7 +39,7 @@ export default function App() {
         <div>
           <div className="brand-mark">SAFE · CUT</div>
           <h1 className="brand-title">安<span>切</span></h1>
-          <p className="brand-lead">运动令先过软限与限速，互锁不合不能动。急停柱切断在途令，轴态灯要跟指令槽对得上。</p>
+          <p className="brand-lead">运动令先过软限与限速，互锁不合不能动。急停柱切断在途令，轴态灯要跟指令槽对得上。示教台另设「示教出界口」：断钥匙时 teach-over-jia 越原界只听这一档，对读页把钥匙态与终角关系逐笔算清。</p>
         </div>
         <nav className="nav">
           {links.map(([to, label]) => (
@@ -54,6 +58,8 @@ export default function App() {
           <Route path="/segments" element={<Segments />} />
           <Route path="/estop" element={<Estop />} />
           <Route path="/interlocks" element={<Interlocks />} />
+          <Route path="/teach" element={<TeachStation />} />
+          <Route path="/duidu" element={<CrossRead />} />
           <Route path="/half" element={<Half />} />
           <Route path="/recover" element={<Recover />} />
           <Route path="/state" element={<AxisState />} />

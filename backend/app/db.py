@@ -58,13 +58,40 @@ CREATE TABLE IF NOT EXISTS events (
   kind TEXT NOT NULL,
   detail TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS teach_port (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  mode TEXT NOT NULL CHECK (mode IN ('allow','forbid')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_by TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS teach_accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  command_id INTEGER,
+  axis_id TEXT NOT NULL,
+  orig_min REAL NOT NULL,
+  orig_max REAL NOT NULL,
+  pre_pos REAL NOT NULL,
+  target REAL NOT NULL,
+  final_pos REAL,
+  port_mode TEXT NOT NULL,
+  key_closed INTEGER NOT NULL,
+  estop_engaged INTEGER NOT NULL DEFAULT 0,
+  door_closed INTEGER NOT NULL DEFAULT 1,
+  light_closed INTEGER NOT NULL DEFAULT 1,
+  outcome TEXT NOT NULL,
+  success INTEGER NOT NULL,
+  relation TEXT NOT NULL,
+  explanation TEXT NOT NULL DEFAULT '',
+  at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 '''
 
 
 def connect() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
+    con = sqlite3.connect(DB_PATH, timeout=10)
     con.row_factory = sqlite3.Row
+    con.execute("PRAGMA busy_timeout=8000")
     con.executescript(SCHEMA)
     return con
 

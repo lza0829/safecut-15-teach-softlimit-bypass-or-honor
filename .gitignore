@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Runtime data (SQLite 库与运行日志)
+data/
+*.db
+*.db-journal
+*.log
+
+# 编辑器 / 系统
+.DS_Store
+.vscode/
+.idea/
